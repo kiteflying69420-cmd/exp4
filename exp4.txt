@@ -1,0 +1,102 @@
+4a)
+import 'package:flutter/material.dart'; 
+ 
+void main() => runApp(const MyApp()); 
+ 
+class MyApp extends StatelessWidget { 
+  const MyApp({super.key}); 
+ 
+  @override 
+  Widget build(BuildContext context) { 
+    return const MaterialApp( 
+      home: AnimationDemo(), 
+    ); 
+  } 
+} 
+ 
+class AnimationDemo extends StatefulWidget { 
+  const AnimationDemo({super.key}); 
+ 
+  @override 
+  State<AnimationDemo> createState() => _AnimationDemoState(); 
+} 
+ 
+class _AnimationDemoState extends State<AnimationDemo> { 
+  double _width = 100; 
+  double _height = 100; 
+  Color _color = Colors.blue; 
+ 
+  void _animateContainer() { 
+    setState(() { 
+      _width = _width == 100 ? 200 : 100; 
+      _height = _height == 100 ? 200 : 100; 
+      _color = _color == Colors.blue ? Colors.red : Colors.blue; 
+    }); 
+  } 
+ 
+  @override 
+  Widget build(BuildContext context) { 
+    return Scaffold( 
+      appBar: AppBar(title: const Text('AnimatedContainer Example')), 
+      body: Center( 
+        child: GestureDetector( 
+          onTap: _animateContainer, 
+          child: AnimatedContainer( 
+            width: _width, 
+            height: _height, 
+            color: _color, 
+            duration: const Duration(seconds: 1), 
+            curve: Curves.easeInOut, 
+            child: const Center(child: Text("Tap Me", style: TextStyle(color: Colors.white))), 
+          ), 
+        ), 
+      ), 
+    ); 
+  } 
+}
+
+
+
+
+4b)
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Responsive UI Example</title> 
+  <link rel="stylesheet" 
+href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> 
+</head> 
+<body> 
+ 
+  <div class="container"> 
+    <header class="jumbotron text-center"> 
+      <h1>Responsive UI Example</h1> 
+    </header> 
+ 
+    <main> 
+      <section class="mb-4"> 
+        <h2>Section 1</h2> 
+        <p>This is some content for section 1.</p> 
+      </section> 
+ 
+      <section class="mb-4"> 
+        <h2>Section 2</h2> 
+        <p>This is some content for section 2.</p> 
+      </section> 
+    </main> 
+ 
+    <footer class="bg-dark text-light text-center py-3 mt-5"> 
+      &copy; 2024 Your Company Name 
+    </footer> 
+  </div> 
+ 
+  <!-- Bootstrap JS and dependencies --> 
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script> 
+  <script 
+src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script> 
+  <script 
+src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script> 
+</body> 
+</html>
